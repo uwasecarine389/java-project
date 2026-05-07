@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>School Timetable</title>
+
+  <style>
+
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f4f4;
+      padding:20px;
+    }
+
+    h1{
+      text-align:center;
+      color:#333;
+    }
+
+    .buttons{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    button{
+      padding:10px 18px;
+      margin:5px;
+      border:none;
+      background:#007bff;
+      color:white;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#0056b3;
+    }
+
+    /* Main layout */
+    .container{
+      display:flex;
+      gap:20px;
+      align-items:flex-start;
+    }
+
+    /* Timetable section */
+    .main-table{
+      flex:3;
+    }
+
+    /* Side activities table */
+    .side-table{
+      flex:1;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:white;
+      box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+    }
+
+    th, td{
+      border:1px solid #ccc;
+      padding:12px;
+      text-align:center;
+    }
+
+    th{
+      background:#007bff;
+      color:white;
+    }
+
+    .break{
+      background:#ffeeba;
+      font-weight:bold;
+    }
+
+    .lunch{
+      background:#f8d7da;
+      font-weight:bold;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .activity-title{
+      background:#28a745;
+      color:white;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Weekly School Timetable</h1>
+
+  <!-- Buttons -->
+  <div class="buttons">
+    <button onclick="showDay('monday')">Monday</button>
+    <button onclick="showDay('tuesday')">Tuesday</button>
+    <button onclick="showDay('wednesday')">Wednesday</button>
+    <button onclick="showDay('thursday')">Thursday</button>
+    <button onclick="showDay('friday')">Friday</button>
+  </div>
+
+  <div class="container">
+
+    <!-- MAIN TIMETABLE -->
+    <div class="main-table">
+
+      <!-- Monday -->
+      <table id="monday" class="day-table">
+
+        <tr>
+          <th>Time</th>
+          <th>Subject</th>
+        </tr>
+
+        <tr>
+          <td>8:00 - 9:00</td>
+          <td>Mathematics</td>
+        </tr>
+
+        <tr>
+          <td>9:00 - 10:00</td>
+          <td>English</td>
+        </tr>
+
+        <tr class="break">
+          <td>10:00 - 10:30</td>
+          <td>BREAK</td>
+        </tr>
+
+        <tr>
+          <td>10:30 - 11:30</td>
+          <td>Physics</td>
+        </tr>
+
+        <tr>
+          <td>11:30 - 12:30</td>
+          <td>ICT</td>
+        </tr>
+
+        <tr class="lunch">
+          <td>12:30 - 1:30</td>
+          <td>LUNCH</td>
+        </tr>
+
+        <tr>
+          <td>1:30 - 2:30</td>
+          <td>Biology</td>
+        </tr>
+
+      </table>
+
+      <!-- Tuesday -->
+      <table id="tuesday" class="day-table hidden">
+
+        <tr>
+          <th>Time</th>
+          <th>Subject</th>
+        </tr>
+
+        <tr>
+          <td>8:00 - 9:00</td>
+          <td>Chemistry</td>
+        </tr>
+
+        <tr>
+          <td>9:00 - 10:00</td>
+          <td>French</td>
+        </tr>
+
+        <tr class="break">
+          <td>10:00 - 10:30</td>
+          <td>BREAK</td>
+        </tr>
+
+        <tr>
+          <td>10:30 - 11:30</td>
+          <td>History</td>
+        </tr>
+
+        <tr>
+          <td>11:30 - 12:30</td>
+          <td>Geography</td>
+        </tr>
+
+        <tr class="lunch">
+          <td>12:30 - 1:30</td>
+          <td>LUNCH</td>
+        </tr>
+
+        <tr>
+          <td>1:30 - 2:30</td>
+          <td>Entrepreneurship</td>
+        </tr>
+
+      </table>
+
+      <!-- Wednesday -->
+      <table id="wednesday" class="day-table hidden">
+
+        <tr>
+          <th>Time</th>
+          <th>Subject</th>
+        </tr>
+
+        <tr>
+          <td>8:00 - 9:00</td>
+          <td>Mathematics</td>
+        </tr>
+
+        <tr>
+          <td>9:00 - 10:00</td>
+          <td>English</td>
+        </tr>
+
+        <tr class="break">
+          <td>10:00 - 10:30</td>
+          <td>BREAK</td>
+        </tr>
+
+        <tr>
+          <td>10:30 - 11:30</td>
+          <td>Computer Science</td>
+        </tr>
+
+        <tr>
+          <td>11:30 - 12:30</td>
+          <td>Physics</td>
+        </tr>
+
+        <tr class="lunch">
+          <td>12:30 - 1:30</td>
+          <td>LUNCH</td>
+        </tr>
+
+        <tr>
+          <td>1:30 - 2:30</td>
+          <td>Revision</td>
+        </tr>
+
+      </table>
+
+      <!-- Thursday -->
+      <table id="thursday" class="day-table hidden">
+
+        <tr>
+          <th>Time</th>
+          <th>Subject</th>
+        </tr>
+
+        <tr>
+          <td>8:00 - 9:00</td>
+          <td>Biology</td>
+        </tr>
+
+        <tr>
+          <td>9:00 - 10:00</td>
+          <td>ICT</td>
+        </tr>
+
+        <tr class="break">
+          <td>10:00 - 10:30</td>
+          <td>BREAK</td>
+        </tr>
+
+        <tr>
+          <td>10:30 - 11:30</td>
+          <td>Chemistry</td>
+        </tr>
+
+        <tr>
+          <td>11:30 - 12:30</td>
+          <td>French</td>
+        </tr>
+
+        <tr class="lunch">
+          <td>12:30 - 1:30</td>
+          <td>LUNCH</td>
+        </tr>
+
+        <tr>
+          <td>1:30 - 2:30</td>
+          <td>Library</td>
+        </tr>
+
+      </table>
+
+      <!-- Friday -->
+      <table id="friday" class="day-table hidden">
+
+        <tr>
+          <th>Time</th>
+          <th>Subject</th>
+        </tr>
+
+        <tr>
+          <td>8:00 - 9:00</td>
+          <td>Mathematics</td>
+        </tr>
+
+        <tr>
+          <td>9:00 - 10:00</td>
+          <td>Physics</td>
+        </tr>
+
+        <tr class="break">
+          <td>10:00 - 10:30</td>
+          <td>BREAK</td>
+        </tr>
+
+        <tr>
+          <td>10:30 - 11:30</td>
+          <td>ICT</td>
+        </tr>
+
+        <tr>
+          <td>11:30 - 12:30</td>
+          <td>English</td>
+        </tr>
+
+        <tr class="lunch">
+          <td>12:30 - 1:30</td>
+          <td>LUNCH</td>
+        </tr>
+
+        <tr>
+          <td>1:30 - 2:30</td>
+          <td>Weekly Test</td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <!-- SIDE ACTIVITIES TABLE -->
+    <div class="side-table">
+
+      <table>
+
+        <tr>
+          <th colspan="2" class="activity-title">
+            School Activities
+          </th>
+        </tr>
+
+        <tr>
+          <th>Day</th>
+          <th>Activity</th>
+        </tr>
+
+        <tr>
+          <td>Monday</td>
+          <td>Football ⚽</td>
+        </tr>
+
+        <tr>
+          <td>Tuesday</td>
+          <td>Debate Club 🎤</td>
+        </tr>
+
+        <tr>
+          <td>Wednesday</td>
+          <td>Cleaning 🧹</td>
+        </tr>
+
+        <tr>
+          <td>Thursday</td>
+          <td>Music Club 🎵</td>
+        </tr>
+
+        <tr>
+          <td>Friday</td>
+          <td>Basketball 🏀</td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function showDay(dayId){
+
+      // select all tables
+      let tables = document.querySelectorAll('.day-table');
+
+      // hide all tables
+      tables.forEach(table => {
+        table.classList.add('hidden');
+      });
+
+      // show selected table
+      document.getElementById(dayId).classList.remove('hidden');
+    }
+
+  </script>
+
+</body>
+</html>
